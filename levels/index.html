@@ -1,10 +1,42 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>StockGyan F&O Levels</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StockGyan | F&O Levels — December 2026</title>
+<link rel="stylesheet" href="levels.css">
 </head>
 <body>
-  <h1>StockGyan F&O Levels</h1>
-  <p>Levels page is ready.</p>
-</body>
-</html>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">↗</span> Stock<span>Gyan</span></div>
+  <nav><a href="#">Home</a><a href="#">Market</a><a href="#">Screener</a><a href="#">Portfolio</a><a class="active" href="#">Levels</a></nav>
+  <div class="live"><i></i> LTP feed not connected</div>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow">MARKET TOOLS / LEVELS</div><h1>F&amp;O Levels <em>— December 2026</em></h1><p>Reference levels from your December F&amp;O sheet, with live-price comparison ready to connect.</p></div>
+    <div class="legend"><span class="red">●</span> Below L1 <span class="amber">●</span> Between L1 &amp; FNO <span class="green">●</span> Above FNO <span class="blue">●</span> Above H1</div>
+  </section>
+  <section class="stats">
+    <div class="stat"><b id="stockCount">42</b><span>Instruments</span></div>
+    <div class="stat"><b>December 2026</b><span>Levels period</span></div>
+    <div class="stat"><b>—</b><span>Live LTP · awaiting feed</span></div>
+    <div class="stat note"><b>Reference data</b><span>SAP is shown separately; it is not treated as live LTP.</span></div>
+  </section>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="⌕  Search symbol or company..." aria-label="Search stocks">
+    <select id="filter"><option value="all">All instruments</option><option value="index">Indices</option><option value="stocks">Stocks</option><option value="near">Near SAP (manual LTP)</option><option value="below">Below L1 (manual LTP)</option><option value="above">Above FNO Dec (manual LTP)</option></select>
+    <button id="reset" class="ghost">Reset LTP entries</button>
+  </section>
+  <div class="table-wrap">
+    <table><thead><tr><th>#</th><th>Instrument</th><th>LTP <small>enter to compare</small></th><th>L3</th><th>L2</th><th>L1</th><th>FNO Dec</th><th>H1</th><th>H2</th><th>H3</th><th>SAP</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <section class="detail" id="detail">
+    <div class="detail-head"><div><div class="eyebrow">SELECTED INSTRUMENT</div><h2 id="dName">ABB</h2><p id="dStatus">Enter an LTP in the table to calculate its position.</p></div><div class="ltp-entry"><label for="detailLtp">Live / manual LTP (₹)</label><input id="detailLtp" type="number" step="0.01" placeholder="Enter price"></div></div>
+    <div class="level-track" id="track"></div>
+    <div class="detail-foot"><span id="dBelow">—</span><span id="dAbove">—</span><span id="dSap">SAP reference: —</span></div>
+  </section>
+  <p class="disclaimer">Data source: user-provided FNO DEC-2026 PDF. LTP is not connected in this standalone version. Enter a price manually to see level status; connect an authorised market-data API for automatic live updates. Levels are reference values, not investment recommendations.</p>
+</main>
+<footer>StockGyan · Independent F&amp;O Levels page <span>December 2026 dataset</span></footer>
+<script src="levels-data.js"></script><script src="levels.js"></script>
+</body></html>
